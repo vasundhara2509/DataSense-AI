@@ -1,75 +1,130 @@
 # DataSense AI
 
-**Your data. Your questions. AI-powered answers.**
+**A local data analytics workspace built with Python and Streamlit.**
 
-DataSense AI is a Streamlit-based data analysis assistant. It accepts CSV and Excel files, profiles data quality, provides basic statistical insights, generates visualisations, and optionally translates natural-language questions into read-only DuckDB SQL using an LLM.
+DataSense AI helps users explore CSV and Excel datasets, inspect data quality, ask supported questions in plain English, discover patterns, and export an analysis report as a PDF.
+
+> **Project status:** Version 9 · Local prototype  
+> **Analytics mode:** Local, rule-based Python/Pandas processing. No OpenAI API key or paid API credits are required.
 
 ## Features
 
-- CSV and Excel upload
-- Dataset preview and KPI summary
-- Missing-value, duplicate and column profiling
-- Basic statistical insights
-- Natural-language-to-SQL using OpenAI (optional)
-- Read-only SQL validation before execution
-- Interactive Plotly charts
-- Download query results as CSV
+- **CSV and Excel upload** — work with `.csv`, `.xlsx`, and `.xls` files.
+- **Dataset overview** — inspect dataset dimensions and summary information.
+- **Data quality profile** — review missing values, duplicate rows, and numeric summaries.
+- **Ask your data** — ask supported natural-language questions answered using local Python/Pandas logic.
+- **Explore data** — create interactive visualizations and inspect relationships in the dataset.
+- **Advanced analytics** — examine numeric correlations, time-based trends, category rankings, and rule-based observations.
+- **PDF analysis report** — export a report containing dataset summaries and available analytical visuals.
 
-## Tech stack
+## Technology stack
 
-Python, Streamlit, Pandas, DuckDB, Plotly, OpenAI API.
+| Area | Technology |
+|---|---|
+| User interface | Streamlit |
+| Data processing | Python, Pandas, NumPy |
+| Query / analytical support | DuckDB |
+| Interactive charts | Plotly |
+| Static report charts | Matplotlib |
+| PDF generation | ReportLab |
+| Excel support | OpenPyXL, xlrd |
 
-## Run locally
+## Project structure
 
-1. Install Python 3.10 or newer.
-2. Create and activate a virtual environment.
-3. Install dependencies:
+```text
+DataSense-AI/
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── data/
+    └── sample_retail_sales.csv
+```
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Run locally (Windows PowerShell)
 
-4. Optional: copy `.env.example` to `.env` and add your OpenAI API key.
-5. Start the app:
+### 1. Clone the repository
 
-   ```bash
-   streamlit run app.py
-   ```
+```powershell
+git clone https://github.com/vasundhara2509/DataSense-AI.git
+cd DataSense-AI
+```
 
-Without an API key, upload, profiling, basic insights and chart exploration still work. Natural-language SQL requires an API key.
+### 2. Create and activate a virtual environment
 
-## Example questions
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
 
-- Which product generated the highest revenue?
-- Show total revenue by region.
-- Which month had the highest sales?
-- What are the top five products by quantity sold?
+If PowerShell does not allow activation, you can use the virtual-environment Python executable directly in the commands below.
 
-The questions depend on the column names and meaning in the uploaded dataset.
+### 3. Install dependencies
 
-## Deployment
+```powershell
+python -m pip install -r requirements.txt
+```
 
-Deploy this repository using Streamlit Community Cloud:
-1. Push the project to GitHub.
-2. Sign in to Streamlit Community Cloud.
-3. Create an app from the repository and select `app.py`.
-4. Add `OPENAI_API_KEY` and `OPENAI_MODEL` under the app's Secrets settings if enabling AI.
-5. Deploy and test with a non-sensitive sample dataset.
+### 4. Start the app
 
-Never commit `.env` or API keys to GitHub.
+```powershell
+streamlit run app.py
+```
+
+Then open the local address shown in the terminal (usually `http://localhost:8501`).
+
+Alternative without activating the environment:
+
+```powershell
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m streamlit run app.py
+```
+
+## How the application works
+
+```mermaid
+flowchart TD
+    A[User uploads CSV or Excel] --> B[Streamlit interface]
+    B --> C[Load data with Pandas]
+    C --> D[Dataset overview and data quality]
+    C --> E[Local question engine]
+    C --> F[Exploration and charts]
+    C --> G[Advanced analytics]
+    D --> H[Analysis results]
+    E --> H
+    F --> H
+    G --> H
+    H --> I[PDF report export]
+```
+
+## Sample dataset
+
+A small synthetic retail sales dataset is included in `data/sample_retail_sales.csv` so the app can be tried without preparing a dataset first.
+
+The sample data is illustrative and does not represent real customer or business transactions.
 
 ## Important limitations
 
-- This is a competition prototype, not a certified financial or business decision system.
-- LLM-generated SQL can be wrong. The app applies a basic read-only SQL check, but this is not a complete security boundary.
-- Do not upload confidential, regulated, or personally identifiable data.
-- Validate every important result against a known calculation before presenting it.
+- The question-answering engine is **rule-based** and uses local Python/Pandas logic. It is not a connected large language model or generative-AI service.
+- Supported questions depend on the available columns and implemented question patterns.
+- Correlation and outlier detection identify statistical patterns; they do not establish causation.
+- Check the dataset and validate results with domain knowledge before using findings for business decisions.
+- The application is a local prototype. This repository does not provide a hosted deployment.
 
-## Next improvements
+## Privacy and responsible use
 
-- Stronger SQL parsing and query limits
-- Automated chart recommendations
-- Data dictionary and column semantic inference
-- Evaluation set with expected answers
-- AI-generated written report with evidence linked to query results
-- Better handling of dates, currency, large files and ambiguous questions
+- Use only data that you are authorized to process.
+- Do not commit `.env` files, credentials, API keys, private datasets, or personally identifiable information.
+- The included `.gitignore` excludes common local secrets and virtual-environment files. Review `git status` before every push.
+
+## Future improvements
+
+- Add more flexible natural-language question coverage.
+- Add user-selectable report sections and report branding.
+- Add automated tests for data loading, analytics, and PDF generation.
+- Add optional deployment after privacy and security review.
+
+## Author
+
+**GitHub:** [@vasundhara2509](https://github.com/vasundhara2509)  
+**Project repository:** [DataSense-AI](https://github.com/vasundhara2509/DataSense-AI)
