@@ -1,0 +1,21 @@
+order_id,order_date,region,product,category,quantity,unit_price,discount,customer_type
+1001,2026-01-05,North,Laptop,Electronics,2,65000,0.05,New
+1002,2026-01-08,South,Office Chair,Furniture,4,8500,0.00,Returning
+1003,2026-01-12,West,Headphones,Electronics,8,2500,0.10,New
+1004,2026-02-02,East,Desk,Furniture,3,12000,0.05,Returning
+1005,2026-02-11,North,Monitor,Electronics,5,14000,0.00,New
+1006,2026-02-17,South,Laptop,Electronics,1,65000,0.10,Returning
+1007,2026-03-03,West,Office Chair,Furniture,6,8500,0.05,New
+1008,2026-03-14,East,Headphones,Electronics,10,2500,0.00,Returning
+1009,2026-03-20,North,Desk,Furniture,2,12000,0.00,Returning
+1010,2026-04-01,South,Monitor,Electronics,4,14000,0.10,New
+1011,2026-04-09,West,Laptop,Electronics,2,65000,0.00,Returning
+1012,2026-04-21,East,Office Chair,Furniture,3,8500,0.05,New
+1013,2026-05-06,North,Headphones,Electronics,12,2500,0.05,Returning
+1014,2026-05-15,South,Desk,Furniture,4,12000,0.00,New
+1015,2026-05-25,West,Monitor,Electronics,3,14000,0.05,Returning
+1016,2026-06-04,East,Laptop,Electronics,1,65000,0.00,New
+1017,2026-06-13,North,Office Chair,Furniture,5,8500,0.10,Returning
+1018,2026-06-22,South,Headphones,Electronics,7,2500,0.00,New
+1019,2026-07-02,West,Desk,Furniture,3,12000,0.10,Returning
+1020,2026-07-19,East,Monitor,Electronics,6,14000,0.00,New
