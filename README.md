@@ -128,3 +128,23 @@ The sample data is illustrative and does not represent real customer or business
 
 **GitHub:** [@vasundhara2509](https://github.com/vasundhara2509)  
 **Project repository:** [DataSense-AI](https://github.com/vasundhara2509/DataSense-AI)
+
+## Application screenshots
+
+### Overview
+![DataSense AI overview](screenshots/overview.png)
+
+### Data preview and automatic insights
+![Data preview](screenshots/data-preview.png)
+
+### Data quality
+![Data quality profile](screenshots/data-quality.png)
+
+### Explore and visualizations
+![Explore charts](screenshots/explore.png)
+
+### Advanced analytics
+![Advanced analytics](screenshots/advanced-analytics.png)
+
+### PDF analysis report
+![PDF report preview](screenshots/pdf-report.png)
